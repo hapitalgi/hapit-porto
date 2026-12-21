@@ -184,7 +184,7 @@ export default function Hero() {
               transition={{ type: 'spring', stiffness: 180, damping: 14 }}
             >
               <motion.img
-                src="/aset/Foto-profile.png"
+                src="/aset/Byny.png"
                 alt="Muhammad Hafids Alghifahri"
                 className="w-full h-full object-cover object-top"
                 fetchPriority="high"
