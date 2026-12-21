@@ -7,7 +7,6 @@ const skillCategories = [
   {
     titleKey: 'networking',
     icon: Network,
-    color: 'cyan',
     skills: [
       { name: 'Cisco', level: 85 },
       { name: 'MikroTik', level: 80 },
@@ -24,7 +23,6 @@ const skillCategories = [
   {
     titleKey: 'linux',
     icon: Terminal,
-    color: 'blue',
     skills: [
       { name: 'Debian', level: 85 },
       { name: 'Ubuntu', level: 50 },
@@ -37,7 +35,6 @@ const skillCategories = [
   {
     titleKey: 'tools',
     icon: Wrench,
-    color: 'cyan',
     skills: [
       { name: 'Git', level: 80 },
       { name: 'GitHub', level: 80 },
@@ -55,17 +52,17 @@ export default function Skills() {
   return (
     <SectionWrapper
       id="skills"
+      eyebrow="03 / Capabilities"
       title={t('skills.title')}
       subtitle={t('skills.subtitle')}
       align="left"
     >
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
         {skillCategories.map((cat) => (
           <SkillCard
             key={cat.titleKey}
             title={t(`skills.categories.${cat.titleKey}`)}
             icon={cat.icon}
-            color={cat.color}
             skills={cat.skills}
           />
         ))}

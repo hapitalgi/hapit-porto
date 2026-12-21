@@ -9,13 +9,13 @@ const id = {
     contact: 'Kontak',
   },
   hero: {
-    hi: 'Halo, nama saya',
+    hi: 'Halo, saya',
     name: 'Muhammad Hafids',
     name2: 'Alghifahri',
     subtitle: 'Siswa TKJT | Network Engineer | Penggemar Linux | Pembelajar Keamanan Siber',
-    intro: 'Siswa TKJT yang berfokus pada perancangan infrastruktur jaringan, konfigurasi perangkat Cisco/Mikrotik, dan manajemen transmisi data. Berpengalaman dalam melakukan simulasi topologi jaringan kompleks, manajemen routing, dan implementasi keamanan network. Memiliki komitmen tinggi terhadap kedisiplinan dan keselamatan kerja, serta siap berkontribusi penuh dalam pemeliharaan sistem jaringan berskala besar.',
+    intro: 'Saya membangun dan mengonfigurasi sistem jaringan — dari perangkat Cisco/MikroTik hingga routing, keamanan, dan layanan Linux. Siswa TKJT dengan pola pikir hands-on, fokus pada infrastruktur yang rapi dan andal.',
     downloadCv: 'Unduh CV',
-    contactMe: 'Hubungi Saya',
+    contactMe: 'Ayo Ngobrol',
   },
   about: {
     title: 'Tentang Saya',
@@ -93,26 +93,27 @@ const id = {
   },
   projects: {
     title: 'Proyek',
-    subtitle: 'Beberapa proyek yang telah saya kerjakan',
+    subtitle: 'Beberapa proyek dan latihan teknis yang berfokus pada jaringan, sistem, dan web.',
     items: [
       {
         title: 'Desain Jaringan Enterprise',
-        description: 'Topologi jaringan enterprise menggunakan VLAN, OSPF, DHCP, NAT, ACL, VPN, dan Inter-VLAN Routing.',
+        description: 'Merancang topologi jaringan enterprise dengan segmentasi VLAN, routing OSPF, DHCP, NAT, ACL, VPN, dan inter-VLAN routing pada lingkungan simulasi.',
       },
       {
         title: 'Administrasi Server Linux',
-        description: 'Menyebarkan Apache, Nginx, DNS, SSH, Samba, FTP, dan Web Server di Debian.',
+        description: 'Mengonfigurasi dan men-deploy layanan Linux dasar seperti Apache, Nginx, DNS, SSH, Samba, FTP, dan web server di Debian.',
       },
       {
         title: 'Portfolio Website Pribadi',
-        description: 'Portfolio modern dibangun menggunakan React dan Tailwind CSS dengan desain responsif.',
+        description: 'Membangun portofolio pribadi responsif dengan React dan Tailwind CSS untuk menampilkan profil, skill, sertifikat, dan aktivitas.',
       },
       {
         title: 'Deploy WordPress',
-        description: 'Menyebarkan WordPress dengan Apache, MariaDB, dan PHP di server Linux.',
+        description: 'Men-deploy WordPress di server Linux dengan Apache, MariaDB, dan PHP, termasuk konfigurasi dasar layanan.',
       },
     ],
-    liveDemo: 'Demo Langsung',
+    liveDemo: 'Detail segera hadir',
+    statusNote: 'Dokumentasi dan tautan akan ditambahkan saat tersedia.',
   },
   activities: {
     title: 'Aktivitas Sekolah',
@@ -135,8 +136,8 @@ const id = {
   gallery: {
     title: 'Galeri',
     subtitle: 'Momen dan aktivitas yang diabadikan',
-    showMore: 'Lihat Lebih Banyak',
-    showLess: 'Tutup',
+    showMore: 'Lihat lebih banyak',
+    showLess: 'Tampilkan lebih sedikit',
     items: [
       { title: 'Digital Conten', desc: 'Membuat dan mengelola proyek konten digital' },
       { title: 'Peserta LKS', desc: 'Berpartisipasi dalam Festival LKS SMK' },
@@ -163,10 +164,10 @@ const id = {
   },
   contact: {
     title: 'Hubungi Saya',
-    subtitle: 'Jangan ragu untuk menghubungi saya untuk kolaborasi atau sekadar ngobrol',
+    subtitle: 'Silakan hubungi untuk kolaborasi, pertanyaan, atau sekadar ngobrol.',
     cards: [
       { label: 'Email' },
-      { label: 'Telepon' },
+      { label: 'WhatsApp' },
       { label: 'Instagram' },
     ],
     form: {
@@ -176,8 +177,11 @@ const id = {
       namePlaceholder: 'Nama Anda',
       emailPlaceholder: 'email@anda.com',
       messagePlaceholder: 'Pesan Anda...',
-      send: 'Kirim Pesan',
-      sent: 'Pesan Terkirim!',
+      send: 'Kirim via Email',
+      sending: 'Membuka aplikasi email...',
+      sent: 'Aplikasi email Anda seharusnya terbuka dengan draf pesan.',
+      error: 'Tidak dapat membuka aplikasi email. Silakan gunakan tautan email atau WhatsApp.',
+      note: 'Form ini membuka aplikasi email Anda. Tidak ada pesan yang disimpan di website ini.',
     },
   },
   footer: {

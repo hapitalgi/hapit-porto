@@ -18,11 +18,12 @@ export default function Statistics() {
   return (
     <SectionWrapper
       id="statistics"
+      eyebrow="08 / At a Glance"
       title={t('statistics.title')}
       subtitle={t('statistics.subtitle')}
-      align="right"
+      align="left"
     >
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
         {items.map((stat, i) => (
           <AnimatedCounter
             key={i}

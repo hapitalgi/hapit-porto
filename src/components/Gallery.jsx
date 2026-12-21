@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { X, ChevronDown, ChevronUp, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import SectionWrapper from './SectionWrapper'
 import useScrollReveal from '../hooks/useScrollReveal'
@@ -34,7 +34,11 @@ export default function Gallery() {
       if (e.key === 'ArrowLeft') setSelectedIdx((p) => (p - 1 + items.length) % items.length)
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
   }, [selectedIdx, items.length])
 
   const selected = selectedIdx !== null ? items[selectedIdx] : null
@@ -45,65 +49,60 @@ export default function Gallery() {
   return (
     <SectionWrapper
       id="gallery"
+      eyebrow="07 / Moments"
       title={t('gallery.title')}
       subtitle={t('gallery.subtitle')}
       align="left"
     >
       <div ref={ref} className="relative">
         <div
-          className={`columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4 ${
-            showAll ? '' : 'max-h-[520px] overflow-hidden'
+          className={`columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4 transition-all duration-300 ${
+            showAll ? '' : 'max-h-[560px] overflow-hidden'
           }`}
         >
           {items.map((item, i) => {
             const img = galleryImages[i] || galleryImages[i % galleryImages.length]
             return (
-              <motion.div
+              <motion.button
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                type="button"
+                initial={{ opacity: 0, y: 16 }}
                 animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
+                transition={{ duration: 0.45, delay: i * 0.05 }}
                 onClick={() => setSelectedIdx(i)}
-                className={`break-inside-avoid cursor-pointer group relative rounded-2xl overflow-hidden ${img.aspect}`}
+                className={`block w-full text-left break-inside-avoid group relative rounded-2xl overflow-hidden border border-border bg-surface-muted ${img.aspect}`}
+                aria-label={`Open image: ${item.title}`}
               >
                 <img
                   src={`/aset/Galeri/${encodeURIComponent(img.file)}`}
                   alt={item.title}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  onError={(e) => { e.target.style.display = 'none' }}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  onError={(e) => { e.currentTarget.style.display = 'none' }}
                 />
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/60 pointer-coarse:bg-black/40 transition-all duration-500 flex items-center justify-center p-5">
-                  <div className="text-center translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 pointer-coarse:translate-y-0 pointer-coarse:opacity-100 transition-all duration-400 ease-out">
-                    <h3 className="text-white font-semibold text-lg">{item.title}</h3>
-                    <p className="text-white/70 text-sm mt-1">{item.desc}</p>
-                  </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                  <h3 className="text-white font-semibold text-base md:text-lg leading-snug">{item.title}</h3>
+                  <p className="text-white/75 text-sm mt-1 line-clamp-2">{item.desc}</p>
                 </div>
-              </motion.div>
+              </motion.button>
             )
           })}
         </div>
 
-        <AnimatePresence>
-          {!showAll && (
-            <motion.button
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setShowAll(true)}
-              className="absolute inset-0 flex items-center justify-center bg-black/50 cursor-pointer"
-            >
-              <motion.span
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-                className="inline-flex items-center gap-2 text-white font-semibold text-lg sm:text-xl px-7 py-3 rounded-full border border-white/40 bg-black/30 backdrop-blur-sm"
-              >
-                {t('gallery.showMore')}
-                <ChevronDown size={20} />
-              </motion.span>
-            </motion.button>
-          )}
-        </AnimatePresence>
+        {!showAll && (
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg via-bg/90 to-transparent pointer-events-none" aria-hidden="true" />
+        )}
+
+        <div className={`relative ${showAll ? 'mt-8' : '-mt-6'} flex justify-center`}>
+          <button
+            onClick={() => setShowAll((v) => !v)}
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border bg-surface text-text font-medium hover:border-primary/30 hover:text-primary transition-colors shadow-sm"
+          >
+            {showAll ? t('gallery.showLess') : t('gallery.showMore')}
+            {showAll ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -112,61 +111,71 @@ export default function Gallery() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 backdrop-blur-sm p-5"
+            className="fixed inset-0 z-[80] bg-[#0f141b]/94 backdrop-blur-md px-4 md:px-8 pt-24 pb-8 overflow-y-auto"
             onClick={() => setSelectedIdx(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selected.title}
             onTouchStart={(e) => { e.currentTarget._x = e.touches[0].clientX }}
             onTouchEnd={(e) => {
-              const dx = e.changedTouches[0].clientX - e.currentTarget._x
+              const startX = e.currentTarget._x
+              if (typeof startX !== 'number') return
+              const dx = e.changedTouches[0].clientX - startX
               if (dx < -50) setSelectedIdx((p) => (p + 1) % items.length)
               if (dx > 50) setSelectedIdx((p) => (p - 1 + items.length) % items.length)
             }}
           >
-            <button
-              onClick={() => setSelectedIdx(null)}
-              className="absolute top-5 right-5 text-white/70 hover:text-white transition-colors z-10"
-            >
-              <X size={28} />
-            </button>
-
-            <button
-              onClick={(e) => { e.stopPropagation(); setSelectedIdx((p) => (p - 1 + items.length) % items.length) }}
-              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
-            >
-              <ChevronLeft size={28} />
-            </button>
-            <button
-              onClick={(e) => { e.stopPropagation(); setSelectedIdx((p) => (p + 1) % items.length) }}
-              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
-            >
-              <ChevronRight size={28} />
-            </button>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedIdx}
-                initial={{ x: 60, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: -60, opacity: 0 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="max-w-4xl w-full"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <img
-                  src={`/aset/Galeri/${encodeURIComponent(selectedImg.file)}`}
-                  alt={selected.title}
-                  className="max-h-[70vh] w-auto max-w-full mx-auto rounded-2xl shadow-2xl"
-                />
-                <div className="flex items-baseline justify-between gap-4 mt-4">
-                  <div>
-                    <h2 className="text-2xl font-bold text-white mb-1">{selected.title}</h2>
-                    <p className="text-gray-400">{selected.desc}</p>
-                  </div>
-                  <span className="text-sm text-white/40 whitespace-nowrap">
-                    {selectedIdx + 1} / {items.length}
-                  </span>
+            <div className="max-w-6xl mx-auto" onClick={(e) => e.stopPropagation()}>
+              <div className="flex items-start justify-between gap-4 md:gap-6 mb-6">
+                <div className="min-w-0">
+                  <p className="font-mono text-[11px] tracking-[0.16em] uppercase text-white/45 mb-2">
+                    Gallery / {String(selectedIdx + 1).padStart(2, '0')} — {String(items.length).padStart(2, '0')}
+                  </p>
+                  <h3 className="text-white text-xl md:text-2xl font-semibold leading-snug">{selected.title}</h3>
+                  <p className="text-white/60 text-sm md:text-base mt-2 max-w-2xl">{selected.desc}</p>
                 </div>
-              </motion.div>
-            </AnimatePresence>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <button
+                    onClick={(e) => { e.stopPropagation(); setSelectedIdx((p) => (p - 1 + items.length) % items.length) }}
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/18 text-white transition-colors"
+                    aria-label="Previous image"
+                  >
+                    <ChevronLeft size={20} />
+                  </button>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); setSelectedIdx((p) => (p + 1) % items.length) }}
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/18 text-white transition-colors"
+                    aria-label="Next image"
+                  >
+                    <ChevronRight size={20} />
+                  </button>
+                  <button
+                    onClick={() => setSelectedIdx(null)}
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/18 text-white transition-colors"
+                    aria-label="Close gallery"
+                  >
+                    <X size={20} />
+                  </button>
+                </div>
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedIdx}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.22 }}
+                  className="flex justify-center"
+                >
+                  <img
+                    src={`/aset/Galeri/${encodeURIComponent(selectedImg.file)}`}
+                    alt={selected.title}
+                    className="w-auto max-w-full max-h-[72vh] object-contain rounded-lg shadow-[0_24px_70px_rgba(0,0,0,0.35)]"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

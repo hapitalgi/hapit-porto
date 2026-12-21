@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ExternalLink, Award, Calendar, X } from 'lucide-react'
+import { ExternalLink, Award, Calendar, X, Building2 } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import SectionWrapper from './SectionWrapper'
 import useScrollReveal from '../hooks/useScrollReveal'
@@ -10,58 +10,62 @@ function CertCard({ item, index, isVisible, t, onClick }) {
   const imgSrc = `/aset/${item.img}`
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay: index * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="card overflow-hidden cursor-pointer"
-      whileHover={{ y: -4 }}
+      transition={{ duration: 0.45, delay: index * 0.07, ease: [0.25, 0.46, 0.45, 0.94] }}
+      className="card overflow-hidden cursor-pointer flex flex-col group"
       onClick={onClick}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() } }}
+      tabIndex={0}
+      role="button"
+      aria-label={`${t('certifications.viewCert')}: ${item.title}`}
     >
-      <div className="h-48 overflow-hidden">
+      <div className="aspect-[4/3] overflow-hidden bg-surface-muted border-b border-border relative">
         {!imgError ? (
           <img
             src={imgSrc}
             alt={item.title}
             loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-500"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             onError={() => setImgError(true)}
           />
         ) : (
-          <div className="w-full h-full bg-gray-100 flex items-center justify-center">
-            <Award size={48} className="text-gray-400" />
+          <div className="w-full h-full flex items-center justify-center text-text-muted">
+            <Award size={40} />
           </div>
         )}
-      </div>
-      <div className="p-5">
-        <h3 className="text-text font-semibold mb-2">{item.title}</h3>
-        <div className="flex items-center gap-2 text-text-muted text-sm mb-1">
-          <Award size={14} />
-          <span>{item.org}</span>
+        <div className="absolute top-4 left-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/92 backdrop-blur-sm border border-border text-xs font-mono text-text shadow-sm">
+            <Calendar size={12} className="text-primary" />
+            {item.year || '—'}
+          </span>
         </div>
-        <p className="text-text-muted text-xs leading-relaxed mb-3 line-clamp-2">{item.desc}</p>
-        <div className="flex items-center gap-2 text-text-muted text-sm mb-4">
-          <Calendar size={14} />
-          <span>{t('certifications.issued')} {item.year || '—'}</span>
-        </div>
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={(e) => { e.stopPropagation(); onClick() }}
-          className="w-full px-4 py-2 rounded-lg border border-primary/30 text-primary text-sm font-medium hover:bg-primary/10 transition-all duration-300 flex items-center justify-center gap-2"
-        >
-          <ExternalLink size={14} />
-          {t('certifications.viewCert')}
-        </motion.button>
       </div>
-    </motion.div>
+
+      <div className="p-6 flex flex-col flex-1">
+        <div className="flex items-start gap-2 text-text-muted text-sm mb-3">
+          <Building2 size={15} className="mt-0.5 flex-shrink-0 text-primary/70" />
+          <span className="leading-relaxed">{item.org}</span>
+        </div>
+        <h3 className="text-text font-semibold text-lg leading-snug mb-3">{item.title}</h3>
+        <p className="text-text-muted text-sm leading-relaxed mb-5 line-clamp-3 flex-1">{item.desc}</p>
+        <div className="pt-4 border-t border-border mt-auto">
+          <span className="inline-flex items-center gap-2 text-primary text-sm font-medium group-hover:gap-3 transition-all">
+            <ExternalLink size={14} />
+            {t('certifications.viewCert')}
+          </span>
+        </div>
+      </div>
+    </motion.article>
   )
 }
 
 function CertModal({ cert, onClose }) {
-  const modalRef = useRef(null)
+  const closeRef = useRef(null)
 
   useEffect(() => {
+    closeRef.current?.focus()
     const handleKey = (e) => { if (e.key === 'Escape') onClose() }
     document.addEventListener('keydown', handleKey)
     document.body.style.overflow = 'hidden'
@@ -73,42 +77,49 @@ function CertModal({ cert, onClose }) {
 
   return (
     <motion.div
-      ref={modalRef}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-      onClick={(e) => { if (e.target === modalRef.current) onClose() }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 z-[80] bg-[#0f141b]/92 backdrop-blur-md px-4 md:px-8 pt-24 pb-8 overflow-y-auto"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={cert.title}
     >
-      <motion.button
-        whileHover={{ rotate: 90 }}
-        onClick={onClose}
-        className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all z-10"
-      >
-        <X size={24} />
-      </motion.button>
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 16 }}
+          transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-start justify-between gap-6 mb-6">
+            <div className="min-w-0">
+              <p className="font-mono text-[11px] tracking-[0.16em] uppercase text-white/45 mb-2">Certificate Preview</p>
+              <h3 className="text-white text-xl md:text-2xl font-semibold leading-snug">{cert.title}</h3>
+              <p className="text-white/60 text-sm md:text-base mt-2">{cert.org}</p>
+            </div>
+            <button
+              ref={closeRef}
+              onClick={onClose}
+              className="flex-shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/18 text-white transition-colors"
+              aria-label="Close certificate preview"
+            >
+              <X size={20} />
+            </button>
+          </div>
 
-      <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.9, opacity: 0 }}
-        transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <motion.img
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.15 }}
-          src={`/aset/${cert.img}`}
-          alt={cert.title}
-          className="max-w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl"
-        />
-        <p className="mt-4 text-white text-sm font-medium text-center px-4 py-2 rounded-xl bg-black/50">
-          {cert.title}
-        </p>
-      </motion.div>
+          <div className="flex justify-center">
+            <img
+              src={`/aset/${cert.img}`}
+              alt={cert.title}
+              className="w-auto max-w-full max-h-[72vh] object-contain rounded-lg shadow-[0_20px_60px_rgba(0,0,0,0.35)]"
+            />
+          </div>
+        </motion.div>
+      </div>
     </motion.div>
   )
 }
@@ -122,14 +133,15 @@ export default function Certifications() {
   return (
     <SectionWrapper
       id="certifications"
+      eyebrow="04 / Credentials"
       title={t('certifications.title')}
       subtitle={t('certifications.subtitle')}
-      align="right"
+      align="left"
     >
-      <div ref={ref} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div ref={ref} className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
         {items.map((item, i) => (
           <CertCard
-            key={i}
+            key={`${item.title}-${i}`}
             item={item}
             index={i}
             isVisible={isVisible}

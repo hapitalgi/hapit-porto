@@ -1,101 +1,78 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useLanguage } from '../context/LanguageContext'
+import { motion } from 'framer-motion'
 
-const GALLERY = [
+const sidePhotos = [
   'Digital Conten.png',
-  'Peserta LKS.png',
-  'Berkunjung ke Kedutaan Canada.JPG',
-  'Pembacaan Quran Graduation.JPG',
   'Berkunjung ke Kedutaan Jepang.png',
-  'Kegiatan Forum Osis Nasional.jpg',
   'LKS Kab Bogor.jpg',
-  'Lomba LKS Kab Bogor.jpg',
-  'Trial Class Sistem Informasi Tel-U.jpg',
   'Trial Class Telkom University.jpg',
 ]
 
-const ROTATIONS = [-7, -3, 0, 3, 7, -4]
-
-function shuffle(arr) {
-  const a = [...arr]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
 export default function LoadingScreen() {
-  const { t } = useLanguage()
-  const [grid, setGrid] = useState(() => shuffle(GALLERY).slice(0, 6))
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setGrid(shuffle(GALLERY).slice(0, 6))
-    }, 800)
-    return () => clearInterval(interval)
-  }, [])
-
   return (
     <motion.div
       key="loader"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.05 }}
-      transition={{ duration: 0.5 }}
-      className="fixed inset-0 z-[100] bg-bg flex flex-col items-center justify-center"
+      exit={{ opacity: 0, y: -16 }}
+      transition={{ duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] }}
+      className="fixed inset-0 z-[100] bg-transparent flex items-center justify-center overflow-hidden"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className="grid grid-cols-3 gap-3 sm:gap-6 mb-10"
-      >
-        {grid.map((file, i) => (
-          <motion.div
-            key={`card-${i}`}
-            animate={{ y: [0, -14, 0], rotate: [0, i % 2 === 0 ? 3 : -3, i % 2 === 0 ? -2 : 2, 0] }}
-            transition={{ duration: 4 + (i % 4) * 0.6, repeat: Infinity, ease: 'easeInOut', delay: i * 0.25 }}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.6, rotate: ROTATIONS[i] * 2 }}
-              animate={{ opacity: 1, scale: 1, rotate: ROTATIONS[i] }}
-              transition={{ duration: 0.5, delay: i * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="bg-white p-1.5 rounded-lg shadow-xl"
-            >
-              <div className="relative w-28 h-28 sm:w-40 sm:h-40 md:w-44 md:h-44 overflow-hidden rounded">
-                <AnimatePresence>
-                  <motion.img
-                    key={file}
-                    src={`/aset/Galeri/${encodeURIComponent(file)}`}
-                    alt=""
-                    initial={{ opacity: 0, scale: 1.2 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.4 }}
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                </AnimatePresence>
-              </div>
-            </motion.div>
-          </motion.div>
-        ))}
-      </motion.div>
+      <div className="relative w-full max-w-3xl mx-auto px-6 text-center">
+        <div className="relative mx-auto w-[300px] h-[320px] sm:w-[380px] sm:h-[380px] mb-6">
+          {sidePhotos.map((file, i) => {
+            const positions = [
+              '-top-2 left-4 sm:left-0',
+              'top-8 -right-1 sm:-right-3',
+              'bottom-10 -left-1 sm:-left-5',
+              '-bottom-2 right-6 sm:right-0',
+            ]
+            const rotations = [-8, 7, 6, -7]
+            return (
+              <motion.div
+                key={file}
+                initial={{ opacity: 0, scale: 0.7, rotate: rotations[i] }}
+                animate={{ opacity: 1, scale: 1, rotate: rotations[i], y: [0, i % 2 === 0 ? -7 : 7, 0] }}
+                transition={{
+                  opacity: { duration: 0.45, delay: 0.1 + i * 0.08 },
+                  scale: { duration: 0.45, delay: 0.1 + i * 0.08 },
+                  y: { duration: 3.4 + i * 0.3, repeat: Infinity, ease: 'easeInOut', delay: i * 0.2 },
+                }}
+                className={`absolute ${positions[i]} w-[78px] h-[78px] sm:w-[96px] sm:h-[96px] rounded-2xl overflow-hidden shadow-[0_14px_30px_rgba(24,33,43,0.16)] z-10`}
+              >
+                <img
+                  src={`/aset/Galeri/${encodeURIComponent(file)}`}
+                  alt=""
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
+            )
+          })}
 
-      <div className="flex items-center gap-3">
-        <motion.div
-          className="w-5 h-5 rounded-full border-2 border-primary/30 border-t-primary"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-        />
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="text-primary font-mono text-sm tracking-wider"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="absolute inset-[16%] rounded-[2rem] overflow-hidden shadow-[0_24px_60px_rgba(24,33,43,0.18)]"
+          >
+            <motion.img
+              src="/aset/Foto-profile.png"
+              alt="Muhammad Hafids Alghifahri"
+              className="w-full h-full object-cover object-top"
+              animate={{ scale: [1, 1.03, 1] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+            />
+          </motion.div>
+        </div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.25 }}
+          className="text-[3.2rem] sm:text-[4.2rem] md:text-[5rem] leading-[0.95] text-text"
+          style={{ fontFamily: '"Caveat", cursive' }}
         >
-          {t('loading')}
-        </motion.p>
+          <span className="block">Muhammad Hafids</span>
+          <span className="block text-primary">Alghifahri</span>
+        </motion.h1>
       </div>
     </motion.div>
   )

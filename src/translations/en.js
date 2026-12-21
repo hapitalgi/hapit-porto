@@ -9,13 +9,13 @@ const en = {
     contact: 'Contact',
   },
   hero: {
-    hi: 'Hi, my name is',
+    hi: 'Hello, I am',
     name: 'Muhammad Hafids',
     name2: 'Alghifahri',
     subtitle: 'TKJT Student | Network Engineer | Linux Enthusiast | Cybersecurity Learner',
-    intro: 'A TKJT student focused on designing network infrastructure, configuring Cisco/MikroTik devices, and managing data transmission. Experienced in simulating complex network topologies, routing management, and implementing network security. Highly committed to discipline and work safety, and ready to fully contribute to maintaining large-scale network systems.',
+    intro: 'I build and configure network systems — from Cisco/MikroTik setups to routing, security, and Linux services. A TKJT student with a hands-on mindset, focused on reliable infrastructure and clean execution.',
     downloadCv: 'Download CV',
-    contactMe: 'Contact Me',
+    contactMe: "Let's Talk",
   },
   about: {
     title: 'About Me',
@@ -93,26 +93,27 @@ const en = {
   },
   projects: {
     title: 'Projects',
-    subtitle: 'Some of the projects I have worked on',
+    subtitle: 'Selected work and technical builds focused on networking, systems, and web.',
     items: [
       {
         title: 'Enterprise Network Design',
-        description: 'Enterprise network topology using VLAN, OSPF, DHCP, NAT, ACL, VPN, and Inter-VLAN Routing.',
+        description: 'Designed an enterprise network topology with VLAN segmentation, OSPF routing, DHCP, NAT, ACL, VPN, and inter-VLAN routing in a simulated environment.',
       },
       {
         title: 'Linux Server Administration',
-        description: 'Deploy Apache, Nginx, DNS, SSH, Samba, FTP, and Web Server on Debian.',
+        description: 'Configured and deployed core Linux services including Apache, Nginx, DNS, SSH, Samba, FTP, and web server setup on Debian.',
       },
       {
         title: 'Personal Portfolio Website',
-        description: 'Modern portfolio built using React and Tailwind CSS with responsive design.',
+        description: 'Built a responsive personal portfolio with React and Tailwind CSS to present profile, skills, certifications, and activities.',
       },
       {
         title: 'WordPress Deployment',
-        description: 'Deploy WordPress with Apache, MariaDB, and PHP on Linux server.',
+        description: 'Deployed WordPress on a Linux server with Apache, MariaDB, and PHP, including basic service configuration and setup.',
       },
     ],
-    liveDemo: 'Live Demo',
+    liveDemo: 'Details coming soon',
+    statusNote: 'Documentation and live links will be added when available.',
   },
   activities: {
     title: 'School Activities',
@@ -135,8 +136,8 @@ const en = {
   gallery: {
     title: 'Gallery',
     subtitle: 'Moments and activities captured',
-    showMore: 'See More',
-    showLess: 'Close',
+    showMore: 'Show more',
+    showLess: 'Show less',
     items: [
       { title: 'Digital Conten', desc: 'Creating and managing digital content projects' },
       { title: 'LKS Participant', desc: 'Participated in Student Competency Festival (LKS)' },
@@ -163,10 +164,10 @@ const en = {
   },
   contact: {
     title: 'Get In Touch',
-    subtitle: 'Feel free to reach out for collaboration or just a friendly chat',
+    subtitle: 'Feel free to reach out for collaboration, questions, or a friendly chat.',
     cards: [
       { label: 'Email' },
-      { label: 'Phone' },
+      { label: 'WhatsApp' },
       { label: 'Instagram' },
     ],
     form: {
@@ -176,8 +177,11 @@ const en = {
       namePlaceholder: 'Your name',
       emailPlaceholder: 'your@email.com',
       messagePlaceholder: 'Your message...',
-      send: 'Send Message',
-      sent: 'Message Sent!',
+      send: 'Send via Email',
+      sending: 'Opening email app...',
+      sent: 'Your email app should open with the message draft.',
+      error: 'Could not open the email app. Please use the email or WhatsApp link.',
+      note: 'This form opens your email app. No message is stored on this website.',
     },
   },
   footer: {

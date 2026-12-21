@@ -2,15 +2,15 @@ import { motion } from 'framer-motion'
 import useScrollReveal from '../hooks/useScrollReveal'
 
 const variants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 28 },
   visible: (i) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay: i * 0.08, ease: [0.25, 0.46, 0.45, 0.94] },
+    transition: { duration: 0.55, delay: i * 0.08, ease: [0.25, 0.46, 0.45, 0.94] },
   }),
 }
 
-export default function SectionWrapper({ id, title, subtitle, children, className = '', align = 'center' }) {
+export default function SectionWrapper({ id, eyebrow, title, subtitle, children, className = '', align = 'left' }) {
   const [ref, isVisible] = useScrollReveal(0.05)
 
   const alignCls = {
@@ -19,11 +19,8 @@ export default function SectionWrapper({ id, title, subtitle, children, classNam
     right: 'text-right items-end',
   }
 
-  const barCls = align === 'left'
-    ? 'ml-0'
-    : align === 'right'
-    ? 'ml-auto'
-    : 'mx-auto'
+  const isLeft = align === 'left'
+  const isRight = align === 'right'
 
   return (
     <section id={id} className={`section-padding relative ${className}`}>
@@ -35,19 +32,26 @@ export default function SectionWrapper({ id, title, subtitle, children, classNam
             animate={isVisible ? 'visible' : 'hidden'}
             variants={variants}
             custom={0}
-            className={`flex flex-col gap-4 mb-16 ${alignCls[align]}`}
+            className={`mb-12 md:mb-16 flex flex-col gap-4 ${alignCls[align]}`}
           >
+            {eyebrow && (
+              <p className="font-mono text-xs tracking-[0.18em] uppercase text-primary/80">
+                {eyebrow}
+              </p>
+            )}
             {title && (
-              <div className="flex items-center gap-3">
-                <span className={`h-1 w-10 rounded-full bg-primary ${align === 'center' ? 'hidden' : ''}`} />
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-text">
+              <div className={`flex items-center gap-4 ${align === 'center' ? 'justify-center' : align === 'right' ? 'justify-end' : ''}`}>
+                {isLeft && <span className="h-px w-10 bg-primary/60 flex-shrink-0" />}
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-text">
                   {title}
                 </h2>
+                {isRight && <span className="h-px w-10 bg-primary/60 flex-shrink-0" />}
               </div>
             )}
-            <span className={`h-1 w-16 rounded-full bg-primary/40 ${barCls} ${align === 'center' ? 'block' : 'hidden'}`} />
             {subtitle && (
-              <p className="text-text-muted text-lg max-w-2xl">{subtitle}</p>
+              <p className={`text-text-muted text-base md:text-lg leading-relaxed max-w-2xl ${align === 'center' ? 'mx-auto' : ''}`}>
+                {subtitle}
+              </p>
             )}
           </motion.div>
         )}
